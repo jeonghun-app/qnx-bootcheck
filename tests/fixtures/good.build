@@ -1,0 +1,14 @@
+[virtual=x86_64,bios] .boot = {
+    PATH=/proc/boot:/bin
+    startup-x86
+    procnto-smp-instr
+}
+[+script] .script = {
+    display_msg Starting
+    procmgr_symlink /proc/boot/ksh /bin/sh
+    [+session] /bin/sh &
+    devc-con -n9 &
+    waitfor /dev/con1
+}
+ksh
+devc-con

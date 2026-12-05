@@ -1,0 +1,10 @@
+[virtual=x86_64,bios] .bootstrap = {
+    PATH=/proc/boot
+    startup-x86
+    procnto-smp-instr
+}
+[+script] .script = {
+    display_msg Starting the telemetry service
+    /proc/boot/telemetry-old &
+}
+/proc/boot/telemetry=telemetry

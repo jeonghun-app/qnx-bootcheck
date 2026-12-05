@@ -1,0 +1,13 @@
+[virtual=x86_64,bios] .boot = {
+    PATH=/proc/boot
+    startup-x86
+    procnto-smp-instr
+}
+[+script] .script = {
+    /proc/boot/missing &
+    procmgr_symlink /proc/boot/gone /bin/broken
+    tool &
+}
+[type=link] /bin/sh=/proc/boot/ksh
+ksh
+/bin/tool=tool
